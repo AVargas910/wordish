@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wordish</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Wordish</h1>
+      <div class="controls">
+        <button id="newGameBtn">New Game</button>
+        <span id="msg" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <main>
+      <div id="board" class="board"></div>
+      <div class="kb">
+        <div class="kb-row" data-keys="Q W E R T Y U I O P"></div>
+        <div class="kb-row" data-keys="A S D F G H J K L"></div>
+        <div class="kb-row" data-keys="ENTER Z X C V B N M ⌫"></div>
+      </div>
+    </main>
+
+    <footer><small>5 letters • 6 guesses</small></footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

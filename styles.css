@@ -1,0 +1,231 @@
+:root {
+    --bg: #0f1115;
+    --tile: #1a1d24;
+    --text: #e7ebf3;
+    --muted: #9aa3b2;
+    --correct: #538d4e;
+    --present: #b59f3b;
+    --absent: #3a3f48;
+    --accent: #3b82f6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* App wrapper */
+.app {
+    width: min(520px, 94vw);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* tighter gaps for smaller layout */
+}
+
+/* Header / controls */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 0;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#newGameBtn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+#newGameBtn:active {
+    transform: translateY(1px);
+}
+
+#msg {
+    min-height: 1.1em;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Board */
+.board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    gap: 6px;
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    max-height: 280px;
+}
+
+.tile {
+    border: 2px solid #2a2f39;
+    background: var(--tile);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: clamp(14px, 3vw, 22px);
+    text-transform: uppercase;
+    border-radius: 6px;
+    user-select: none;
+}
+
+.tile.filled {
+    border-color: #566077;
+}
+
+.tile.reveal {
+    animation: flip 520ms ease forwards;
+}
+
+@keyframes flip {
+    0% {
+        transform: rotateX(0deg);
+    }
+
+    49% {
+        transform: rotateX(90deg);
+    }
+
+    51% {
+        transform: rotateX(90deg);
+    }
+
+    100% {
+        transform: rotateX(0deg);
+    }
+}
+
+.tile.correct {
+    background: var(--correct);
+    border-color: var(--correct);
+    color: white;
+}
+
+.tile.present {
+    background: var(--present);
+    border-color: var(--present);
+    color: white;
+}
+
+.tile.absent {
+    background: var(--absent);
+    border-color: var(--absent);
+    color: #cdd3df;
+}
+
+/* Keyboard */
+.kb {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.kb-row {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+}
+
+.kb button {
+    background: #222631;
+    color: #e7ebf3;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 5px;
+    min-width: 26px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.kb button[data-wide="1"] {
+    padding: 6px 8px;
+    min-width: 48px;
+}
+
+.kb button.correct {
+    background: var(--correct);
+}
+
+.kb button.present {
+    background: var(--present);
+}
+
+.kb button.absent {
+    background: var(--absent);
+    color: #cdd3df;
+}
+
+/* Footer */
+footer {
+    color: var(--muted);
+    text-align: center;
+    padding: 2px 0 6px;
+    font-size: 0.85rem;
+}
+
+/* make the 3D flip behave */
+.board {
+    perspective: 800px;
+}
+
+/* give the grid some depth */
+.tile {
+    backface-visibility: hidden;
+    /* don’t show the back face */
+    -webkit-backface-visibility: hidden;
+    /* Safari/WebKit */
+    transform-style: preserve-3d;
+    transform: translateZ(0.001px);
+    line-height: 1;
+    /* prevents odd clipping */
+    color: var(--text);
+    /* ensure text color is set */
+}
+
+.tile.correct,
+.tile.present,
+.tile.absent {
+    color: #fff;
+    /* stay visible on colored tiles */
+}
+
+.tile.reveal {
+    will-change: transform;
+    /* nudge the browser to repaint */
+}
